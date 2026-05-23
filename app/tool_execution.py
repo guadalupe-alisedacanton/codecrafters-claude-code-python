@@ -1,8 +1,10 @@
 import json
 
-def execute_tool(tool_params: dict[str: Any], tool_call_id: int):
-    if tool_params.name == "Read":
-        arguments = json.loads(tool_params.function.arguments)
+def execute_tool(tool_call: dict[str: Any]):
+    function = tool_call.function
+    id = tool_call.id
+    if function.name == "Read":
+        arguments = json.loads(function.arguments)
         file_path = arguments["file_path"]
         with open(file_path, 'r') as file:
             content = file.read()
@@ -10,6 +12,6 @@ def execute_tool(tool_params: dict[str: Any], tool_call_id: int):
 
     return {
         "role": "tool",
-        "tool_call_id": tool_call_id,
+        "tool_call_id": id,
         "content": content
         }

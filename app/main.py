@@ -49,7 +49,7 @@ def main():
             return
 
         for tool_call in tool_calls:
-            execute_tool(tool_call, tool_call.id)
+            execute_tool(tool_call)
     
 
 if __name__ == "__main__":
