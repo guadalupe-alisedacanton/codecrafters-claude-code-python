@@ -8,7 +8,7 @@ BASE_URL = os.getenv("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v
 def execute_completion(messages):
     if not API_KEY:
         raise RuntimeError("OPENROUTER_API_KEY is not set")
-        
+
     client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
     return client.chat.completions.create(
         model="anthropic/claude-haiku-4.5",
@@ -28,6 +28,27 @@ def execute_completion(messages):
                             }
                         },
                         "required": ["file_path"]
+                    }
+                }
+            },
+            {
+                "type": "function",
+                "function": {
+                    "name": "Write",
+                    "description": "Write content to a file",
+                    "parameters": {
+                    "type": "object",
+                    "required": ["file_path", "content"],
+                    "properties": {
+                        "file_path": {
+                        "type": "string",
+                        "description": "The path of the file to write to"
+                        },
+                        "content": {
+                        "type": "string",
+                        "description": "The content to write to the file"
+                        }
+                    }
                     }
                 }
             }
