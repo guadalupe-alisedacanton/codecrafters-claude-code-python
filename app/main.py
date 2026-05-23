@@ -49,7 +49,8 @@ def main():
             return
 
         for tool_call in tool_calls:
-            execute_tool(tool_call)
+            tool_result = execute_tool(tool_call)
+            messages.append(tool_result)
     
 
 if __name__ == "__main__":
