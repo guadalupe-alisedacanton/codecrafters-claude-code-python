@@ -42,5 +42,5 @@ def write_tool(function_arguments: dict[str, Any]):
 
 def bash_tool(function_arguments: dict[str, Any]):
     command = function_arguments["command"]
-    content = subprocess.run(command, shell=True, capture_output=True, text=True)
-    return content
+    result = subprocess.run(command, shell=True, capture_output=True, text=True)
+    return result.stderr + result.stdout
