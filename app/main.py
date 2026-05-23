@@ -66,7 +66,7 @@ def main():
           }
         ]
         """
-        if tool_call.function == "Read":
+        if tool_call.function.name == "Read":
             print("arguments", tool_call.function.arguments)
             file_path = tool_call.function.arguments.file_path
             with open(file_path, 'r') as file:
