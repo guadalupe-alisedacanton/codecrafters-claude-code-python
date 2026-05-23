@@ -53,7 +53,10 @@ def main():
     # print(chat.choices[0].message.content)
 
     tool_calls = chat.choices[0].message.tool_calls
-
+    if tools_calls is None:
+         print(chat.choices[0].message.content)
+         return
+         
     for tool_call in tool_calls:
         """
         "tool_calls": [
