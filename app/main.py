@@ -2,8 +2,8 @@ import argparse
 import os
 import sys
 
-from completions import execute_completion
-from tool_execution import execute_tool
+from app.completions import execute_completion
+from app.tool_execution import execute_tool
 
 
 def main():
