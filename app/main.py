@@ -52,7 +52,6 @@ def main():
     print(chat.choices[0].message.content)
 
     tool_calls = chat.choices[0].message.tool_calls
-    print(tool_calls)
 
     for tool_call in tool_calls:
         """
@@ -67,8 +66,8 @@ def main():
           }
         ]
         """
-        print(tool_call)
         if tool_call.function is "Read":
+            print(tool_call.arguments)
             file_path = tool_call.function.arguments.file_path
             with open(file_path, 'r') as file:
                  print(file.read())
