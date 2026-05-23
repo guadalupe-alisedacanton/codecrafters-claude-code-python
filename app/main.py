@@ -66,8 +66,7 @@ def main():
           }
         ]
         """
-        print(API_KEY)
-        if tool_call.function is "Read":
+        if tool_call.function == "Read":
             print(tool_call.arguments)
             file_path = tool_call.function.arguments.file_path
             with open(file_path, 'r') as file:
