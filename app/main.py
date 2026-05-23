@@ -51,6 +51,26 @@ def main():
     # TODO: Uncomment the following line to pass the first stage
     print(chat.choices[0].message.content)
 
+    tool_calls = chat.choices[0].message.tool_calls
+
+    for tool_call in tool_calls:
+        """
+        "tool_calls": [
+          {
+            "id": "call_abc123",
+            "type": "function",
+            "function": {
+              "name": "Read",
+              "arguments": "{\"file_path\": \"/path/to/file.txt\"}"
+            }
+          }
+        ]
+        """
+        if tool_call.function is "Read":
+            file_path = tool_call.function.arguments.file_path
+            with open(file_path, 'r') as file:
+                 print(file.read())
+    
 
 if __name__ == "__main__":
     main()
