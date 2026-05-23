@@ -11,6 +11,8 @@ def execute_tool(tool_call: dict[str: Any]):
         content = read_tool(arguments)
     elif function.name == "Write":
         content = write_tool(arguments)
+    elif function.name == "Bash":
+        content = bash_tool(arguments)
 
     return {
         "role": "tool",
@@ -36,4 +38,9 @@ def write_tool(function_arguments: dict[str, Any]):
     content = function_arguments["content"]
     with open(file_path, 'w') as file:
         file.write(content)
+    return content
+
+def bash_tool(function_arguments: dict[str, Any]):
+    command = function_arguments["command"]
+    content = subprocess.run(command)
     return content
